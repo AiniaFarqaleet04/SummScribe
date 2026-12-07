@@ -5,7 +5,8 @@ This AI tool takes a recording of a lecture or meeting, turns that speech into a
 - **Summarization:** BART (`facebook/bart-large-cnn`)
 - **App:** Gradio, running in Google Colab on a T4 GPU
 
-> Application Running: (add pic)
+> Application Running: <img width="350" height="200" alt="Screenshot 2026-12-05 230715" src="https://github.com/user-attachments/assets/f8fb4c86-f375-46cd-851d-2ff84ab0274b" />
+
 
 ## Instructions to run Application
 > Link to the Google Colab: https://colab.research.google.com/drive/1VDiIfP37ie4OSFexwX_tAjtGrdwzFEBT?usp=sharing
