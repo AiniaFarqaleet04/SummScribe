@@ -18,3 +18,8 @@ This AI tool takes a recording of a lecture or meeting, turns that speech into a
 *The Gradio share link is temporary and works only while the Colab cell is running.*
 
 ## Design of the neural network and software components
+<img width="1512" height="982" alt="Screenshot 2026-12-06 at 8 07 00 PM" src="https://github.com/user-attachments/assets/fe7409af-6511-48e7-8326-6340d7cd5b92" />
+1. **Audio input.** The user uploads or records English audio in Gradio. Gradio passes the audio file path to the Python function `sc_process_audio`. FFmpeg decodes and resamples the recording to a 16 kHz mono waveform.
+2. **Transcription.** The Whisper processor converts the waveform into a log-Mel feature tensor. Whisper Small generates token IDs, which the processor decodes into transcript text. For audio over 30 seconds, Whisper uses timestamp-based decoding.
+3. **Summarization.** The BART tokenizer converts the transcript into a tensor of token IDs. BART Large CNN generates summary token IDs, which the tokenizer decodes into summary text. If the transcript exceeds 384 tokens, the pipeline summarizes it in chunks and then summarizes the combined chunk summaries.
+4. **Output.** `sc_process_audio` returns the transcript and summary as two strings, which Gradio displays side by side. If the audio cannot be decoded or the transcript is empty, the app displays a message and stops before summarization.
